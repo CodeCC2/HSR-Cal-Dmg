@@ -1,5 +1,3 @@
-import { calculateDamage, ELEMENTS, SCALING_STATS } from './calculator.js';
-
 const form = document.getElementById('calcForm');
 const elementSelect = document.getElementById('element');
 const scalingStatSelect = document.getElementById('scalingStat');

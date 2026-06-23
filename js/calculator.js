@@ -26,11 +26,7 @@ function calcFinalStat(base, weapon, percentBonus, flatBonus) {
   return (base + weapon) * (1 + toPercent(percentBonus)) + flatBonus;
 }
 
-/**
- * @param {Record<string, number | string | boolean>} input
- */
-export function calculateDamage(input) {
-  const scalingStat = input.scalingStat;
+function calculateDamage(input) {
   const useDirectStat = Boolean(input.useDirectStat);
 
   let scalingValue;
@@ -109,5 +105,3 @@ export function calculateDamage(input) {
     avgDmg,
   };
 }
-
-export { ELEMENTS, SCALING_STATS, calcFinalStat };

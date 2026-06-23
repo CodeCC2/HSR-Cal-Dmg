@@ -2,6 +2,12 @@
 
 เว็บคำนวณดาเมจสำหรับเกม **Honkai: Star Rail**
 
+## วิธีใช้งาน
+
+**ดับเบิลคลิกเปิด `index.html` ในเบราว์เซอร์ได้เลย** — ไม่ต้องติดตั้งอะไร ไม่ต้องเปิด server
+
+หรือลากไฟล์ `index.html` ไปวางใน Chrome / Firefox / Edge ก็ใช้ได้
+
 ## ฟีเจอร์
 
 - คำนวณดาเมจแบบ real-time ตามสูตรมาตรฐาน
@@ -19,20 +25,15 @@ DMG = Base × CRIT × DMG% × DEF × RES × Vulnerability × Mitigation × Broke
 
 อ้างอิงจาก [KQM SRL Damage Formula](https://srl.keqingmains.com/combat-mechanics/damage/damage-formula)
 
-## วิธีใช้งาน
+## โครงสร้างไฟล์
 
-```bash
-npm install
-npm run dev
+```
+index.html          ← เปิดไฟล์นี้
+css/styles.css
+js/calculator.js    ← logic คำนวณ
+js/app.js           ← UI
 ```
 
-เปิดเบราว์เซอร์ที่ `http://localhost:5173`
+## Deploy ออนไลน์ (ถ้าต้องการ)
 
-## Build สำหรับ production
-
-```bash
-npm run build
-npm run preview
-```
-
-ไฟล์จะอยู่ในโฟลเดอร์ `dist/`
+อัปโหลดไฟล์ทั้งหมดไป GitHub Pages, Netlify หรือ hosting ใดก็ได้ — เป็น static files ล้วน ๆ ไม่ต้องมี backend
