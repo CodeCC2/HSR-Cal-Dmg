@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HSR Damage Calculator | คำนวณดาเมจ Honkai: Star Rail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <div>
+            <h1>HSR Damage Calculator</h1>
+            <p>คำนวณดาเมจ Honkai: Star Rail</p>
+          </div>
+        </div>
+        <div class="element-badge" id="elementBadge">Lightning</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel inputs-panel">
+        <form id="calcForm" class="form-grid">
+          <!-- Skill -->
+          <fieldset class="card">
+            <legend>สกิล / ความสามารถ</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>ประเภทธาตุ</span>
+                <select id="element" name="element">
+                  <option value="physical">Physical</option>
+                  <option value="fire">Fire</option>
+                  <option value="ice">Ice</option>
+                  <option value="lightning" selected>Lightning</option>
+                  <option value="wind">Wind</option>
+                  <option value="quantum">Quantum</option>
+                  <option value="imaginary">Imaginary</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>สเกลจากสเตตัส</span>
+                <select id="scalingStat" name="scalingStat">
+                  <option value="atk" selected>ATK</option>
+                  <option value="def">DEF</option>
+                  <option value="hp">HP</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>Skill Multiplier (%)</span>
+                <input type="number" id="skillMv" name="skillMv" value="200" min="0" step="0.1" />
+              </label>
+              <label class="field">
+                <span>Extra Multiplier (%)</span>
+                <input type="number" id="extraMv" name="extraMv" value="0" min="0" step="0.1" />
+              </label>
+              <label class="field">
+                <span>Extra DMG (flat)</span>
+                <input type="number" id="extraDmg" name="extraDmg" value="0" min="0" step="1" />
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Character Stats -->
+          <fieldset class="card">
+            <legend>สเตตัสตัวละคร</legend>
+            <label class="toggle">
+              <input type="checkbox" id="useDirectStat" name="useDirectStat" />
+              <span>ใส่ค่าสเตตัสรวมโดยตรง</span>
+            </label>
+
+            <div id="statBreakdown">
+              <div class="field-row">
+                <label class="field">
+                  <span>Base Stat</span>
+                  <input type="number" id="baseStat" name="baseStat" value="600" min="0" step="1" />
+                </label>
+                <label class="field">
+                  <span>Light Cone Stat</span>
+                  <input type="number" id="weaponStat" name="weaponStat" value="500" min="0" step="1" />
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>Stat % Bonus</span>
+                  <input type="number" id="statPercent" name="statPercent" value="46.6" min="0" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>Flat Stat</span>
+                  <input type="number" id="statFlat" name="statFlat" value="0" min="0" step="1" />
+                </label>
+              </div>
+            </div>
+
+            <div id="directStatField" class="hidden">
+              <label class="field">
+                <span id="directStatLabel">ATK รวม</span>
+                <input type="number" id="directStat" name="directStat" value="3000" min="0" step="1" />
+              </label>
+            </div>
+
+            <div class="computed-stat">
+              <span>สเตตัสที่ใช้คำนวณ</span>
+              <strong id="scalingValueDisplay">—</strong>
+            </div>
+          </fieldset>
+
+          <!-- Crit -->
+          <fieldset class="card">
+            <legend>CRIT</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>CRIT Rate (%)</span>
+                <input type="number" id="critRate" name="critRate" value="70" min="0" max="100" step="0.1" />
+              </label>
+              <label class="field">
+                <span>CRIT DMG (%)</span>
+                <input type="number" id="critDmg" name="critDmg" value="120" min="0" step="0.1" />
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Damage Bonuses -->
+          <fieldset class="card">
+            <legend>โบนัสดาเมจ</legend>
+            <div class="field-row">
+              <label class="field">
+                <span id="elementalDmgLabel">Elemental DMG %</span>
+                <input type="number" id="elementalDmg" name="elementalDmg" value="38.8" min="0" step="0.1" />
+              </label>
+              <label class="field">
+                <span>All-Type DMG %</span>
+                <input type="number" id="allTypeDmg" name="allTypeDmg" value="0" min="0" step="0.1" />
+              </label>
+              <label class="field">
+                <span>DoT DMG %</span>
+                <input type="number" id="dotDmg" name="dotDmg" value="0" min="0" step="0.1" />
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Enemy -->
+          <fieldset class="card">
+            <legend>ศัตรู</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>เลเวลตัวละคร</span>
+                <input type="number" id="charLevel" name="charLevel" value="80" min="1" max="90" step="1" />
+              </label>
+              <label class="field">
+                <span>เลเวลศัตรู</span>
+                <input type="number" id="enemyLevel" name="enemyLevel" value="80" min="1" max="100" step="1" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span id="enemyResLabel">Element RES %</span>
+                <input type="number" id="enemyRes" name="enemyRes" value="20" min="0" max="100" step="0.1" />
+              </label>
+              <label class="field">
+                <span>RES PEN %</span>
+                <input type="number" id="resPen" name="resPen" value="0" min="0" step="0.1" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span id="elementalVulnLabel">Element Vulnerability %</span>
+                <input type="number" id="elementalVuln" name="elementalVuln" value="0" min="0" step="0.1" />
+              </label>
+              <label class="field">
+                <span>All-Type Vulnerability %</span>
+                <input type="number" id="allTypeVuln" name="allTypeVuln" value="0" min="0" step="0.1" />
+              </label>
+              <label class="field">
+                <span>DMG Reduction %</span>
+                <input type="number" id="dmgReduction" name="dmgReduction" value="0" min="0" max="100" step="0.1" />
+              </label>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="toughnessBroken" name="toughnessBroken" />
+              <span>ศัตรูถูก Break Toughness แล้ว (×1.0 แทน ×0.9)</span>
+            </label>
+          </fieldset>
+        </form>
+      </section>
+
+      <aside class="panel results-panel">
+        <div class="card results-card">
+          <h2>ผลลัพธ์</h2>
+
+          <div class="damage-results">
+            <div class="damage-box avg">
+              <span class="damage-label">ดาเมจเฉลี่ย (CRIT)</span>
+              <span class="damage-value" id="avgDmg">—</span>
+            </div>
+            <div class="damage-row">
+              <div class="damage-box">
+                <span class="damage-label">ไม่ CRIT</span>
+                <span class="damage-value small" id="nonCritDmg">—</span>
+              </div>
+              <div class="damage-box crit">
+                <span class="damage-label">CRIT</span>
+                <span class="damage-value small" id="critDmgValue">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <h3>รายละเอียดสูตร</h3>
+            <dl class="breakdown-list" id="breakdownList"></dl>
+          </div>
+
+          <details class="formula-ref">
+            <summary>สูตรอ้างอิง</summary>
+            <p>
+              DMG = Base × CRIT × DMG% × DEF × RES × Vulnerability × Mitigation × Broken
+            </p>
+            <p>Base = (Skill MV + Extra MV) × Stat + Extra DMG</p>
+            <p>DEF = (Lv<sub>ตัว</sub>+20) / ((Lv<sub>ศัตรู</sub>+20) + (Lv<sub>ตัว</sub>+20))</p>
+            <p>RES = 1 − (RES<sub>ศัตรู</sub> − RES PEN)</p>
+            <p class="source">
+              อ้างอิง:
+              <a href="https://srl.keqingmains.com/combat-mechanics/damage/damage-formula" target="_blank" rel="noopener">KQM SRL</a>
+            </p>
+          </details>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>HSR-Cal-Dmg — เครื่องมือคำนวณดาเมจสำหรับ Honkai: Star Rail</p>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
