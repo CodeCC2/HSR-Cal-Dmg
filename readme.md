@@ -2,6 +2,10 @@
 
 เว็บคำนวณดาเมจสำหรับเกม **Honkai: Star Rail**
 
+## 🌐 เปิดใช้งานออนไลน์
+
+**[https://codecc2.github.io/HSR-Cal-Dmg/](https://codecc2.github.io/HSR-Cal-Dmg/)**
+
 ## วิธีใช้งาน
 
 **ดับเบิลคลิกเปิด `index.html` ในเบราว์เซอร์ได้เลย** — ไม่ต้องติดตั้งอะไร ไม่ต้องเปิด server
@@ -34,6 +38,6 @@ js/calculator.js    ← logic คำนวณ
 js/app.js           ← UI
 ```
 
-## Deploy ออนไลน์ (ถ้าต้องการ)
+## Deploy ออนไลน์
 
-อัปโหลดไฟล์ทั้งหมดไป GitHub Pages, Netlify หรือ hosting ใดก็ได้ — เป็น static files ล้วน ๆ ไม่ต้องมี backend
+เว็บ deploy ผ่าน GitHub Pages ที่ [https://codecc2.github.io/HSR-Cal-Dmg/](https://codecc2.github.io/HSR-Cal-Dmg/)
