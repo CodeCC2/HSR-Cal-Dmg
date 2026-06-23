@@ -131,4 +131,14 @@ function init() {
   });
 }
 
+window.HSRApp = {
+  refresh() {
+    updateElementTheme();
+    updateScalingLabels();
+    toggleStatMode();
+    recalculate();
+  },
+  recalculate,
+};
+
 init();

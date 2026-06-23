@@ -6,20 +6,39 @@
 
 **[https://codecc2.github.io/HSR-Cal-Dmg/](https://codecc2.github.io/HSR-Cal-Dmg/)**
 
+> ฟีเจอร์ดึง UID ต้องใช้ API proxy — deploy บน Vercel เพื่อใช้งานครบ หรือรัน `npm run dev` ในเครื่อง
+
 ## วิธีใช้งาน
 
-**ดับเบิลคลิกเปิด `index.html` ในเบราว์เซอร์ได้เลย** — ไม่ต้องติดตั้งอะไร ไม่ต้องเปิด server
+### แบบเปิดไฟล์ตรง ๆ
+ดับเบิลคลิกเปิด `index.html` — คำนวณดาเมจด้วยตนเองได้ทันที
 
-หรือลากไฟล์ `index.html` ไปวางใน Chrome / Firefox / Edge ก็ใช้ได้
+### แบบดึง UID (แนะนำ)
+```bash
+npm run dev
+```
+เปิด `http://localhost:8787` → ใส่ UID → เลือกตัวละคร → คำนวณอัตโนมัติ
+
+### Deploy บน Vercel (UID import ออนไลน์)
+```bash
+npx vercel --prod
+```
+ได้ทั้งเว็บ + API proxy ในที่เดียว
 
 ## ฟีเจอร์
 
 - คำนวณดาเมจแบบ real-time ตามสูตรมาตรฐาน
+- **ดึงสเตตัสจาก UID** (MiHomo API ผ่าน proxy)
+- เลือกตัวละครจาก Showcase → เติม ATK/CRIT/DMG% อัตโนมัติ
 - รองรับสเกล ATK / DEF / HP
 - แสดงดาเมจไม่ CRIT, CRIT และค่าเฉลี่ย
-- แสดง breakdown ของ multiplier แต่ละตัว
-- รองรับธาตุทั้ง 7 ประเภท
-- UI ภาษาไทย พร้อมธีมสไตล์เกม
+- UI ภาษาไทย
+
+## ดึง UID — ข้อกำหนด
+
+- ต้องใส่ตัวละครใน **Showcase** ในเกม (ช่องโชว์ตัวละคร)
+- Skill MV บางสกิลซับซ้อน — ระบบพยายาม parse จากคำอธิบาย แต่อาจต้องแก้เอง
+- GitHub Pages เรียก API ผ่าน Vercel proxy (`hsr-cal-dmg.vercel.app`)
 
 ## สูตรที่ใช้
 
@@ -32,12 +51,12 @@ DMG = Base × CRIT × DMG% × DEF × RES × Vulnerability × Mitigation × Broke
 ## โครงสร้างไฟล์
 
 ```
-index.html          ← เปิดไฟล์นี้
+index.html
 css/styles.css
-js/calculator.js    ← logic คำนวณ
-js/app.js           ← UI
+js/calculator.js    ← สูตรคำนวณ
+js/api.js           ← ดึงข้อมูล UID
+js/uid-import.js    ← UI นำเข้าตัวละคร
+js/app.js
+api/mihomo.js       ← Vercel API proxy
+scripts/dev-server.js ← dev server + proxy
 ```
-
-## Deploy ออนไลน์
-
-เว็บ deploy ผ่าน GitHub Pages ที่ [https://codecc2.github.io/HSR-Cal-Dmg/](https://codecc2.github.io/HSR-Cal-Dmg/)
